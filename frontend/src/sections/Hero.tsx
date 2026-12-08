@@ -21,13 +21,7 @@ export default function Hero() {
             Backend-focused fullstack developer crafting fast, scalable products with Go, TypeScript and the modern web.
           </p>
 
-          <div className="my-8 flex items-center justify-center gap-1">
-            <span className="relative flex h-3 w-3 items-center justify-center">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75"></span>
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500"></span>
-            </span>
-            <p className="text-xs text-green-500">Available for New Projects</p>
-          </div>
+          <div className="my-8 flex items-center justify-center gap-1"></div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 px-6">
             <LiquidButton href="#contact">Let&apos;s Talk</LiquidButton>
