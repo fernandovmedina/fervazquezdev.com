@@ -1,0 +1,35 @@
+name: Promote dev to testing
+
+on:
+  push:
+    branches: [dev]
+
+concurrency:
+  group: promote-to-testing
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    name: Fast-forward testing to dev
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push dev to testing
+        run: |
+          # Fast-forward only: fails if testing has commits that are not in dev.
+          git push origin "${GITHUB_SHA}:refs/heads/testing"
+
+  # Pushes made with GITHUB_TOKEN don't trigger other workflows,
+  # so the testing pipeline is called directly here.
+  testing:
+    name: Testing pipeline
+    needs: promote
+    uses: ./.github/workflows/testing.yml
+    permissions:
+      contents: read
+      pull-requests: write

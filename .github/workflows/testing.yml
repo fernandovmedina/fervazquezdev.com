@@ -1,0 +1,77 @@
+name: Testing
+
+on:
+  push:
+    branches: [testing]
+  workflow_call:
+  workflow_dispatch:
+
+concurrency:
+  group: testing-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Frontend checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: testing
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Build
+        run: pnpm build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+
+  open-pr:
+    name: Open PR testing -> main
+    needs: frontend
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Create PR if needed
+        run: |
+          ahead=$(gh api "repos/${GH_REPO}/compare/main...testing" --jq '.ahead_by')
+          if [ "$ahead" = "0" ]; then
+            echo "testing has no new commits over main; nothing to do."
+            exit 0
+          fi
+
+          existing=$(gh pr list --base main --head testing --state open --json url --jq '.[0].url')
+          if [ -n "$existing" ]; then
+            echo "PR already open: $existing (it updates automatically with the new commits)."
+            exit 0
+          fi
+
+          gh pr create \
+            --base main \
+            --head testing \
+            --title "release: promote testing to main" \
+            --body "Automated PR: frontend checks (typecheck + build) passed on \`testing\` at ${GITHUB_SHA::7}."
