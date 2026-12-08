@@ -4,7 +4,9 @@ export const cloudInfra = [
   { icon: "vercel", categories: ["DevOps Stack"] },
   { icon: "nginx", categories: ["DevOps Stack"] },
   { icon: "redis", categories: ["Backend Stack"] },
-  { icon: "aws", categories: ["DevOps Stack"] },
+  { icon: "aws", categories: ["My Stack", "DevOps Stack"] },
+  { icon: "cloudflare", categories: ["DevOps Stack"] },
+  { icon: "githubactions", categories: ["DevOps Stack"] },
 ];
 
 export const frameworks = [
@@ -15,6 +17,8 @@ export const frameworks = [
   { icon: "tailwind", categories: ["My Stack", "Frontend Stack"] },
   { icon: "flutter", categories: ["Mobile Stack"] },
   { icon: "nodejs", categories: ["Backend Stack"] },
+  { icon: "express", categories: ["Backend Stack"] },
+  { icon: "laravel", categories: ["Backend Stack"] },
   { icon: "supabase", categories: ["My Stack", "Backend Stack"] },
   { icon: "postgres", categories: ["My Stack", "Backend Stack"] },
   { icon: "mysql", categories: ["Backend Stack"] },
@@ -40,6 +44,10 @@ export const languages = [
   },
   {
     icon: "python",
+    categories: ["Backend Stack"],
+  },
+  {
+    icon: "php",
     categories: ["Backend Stack"],
   },
   {

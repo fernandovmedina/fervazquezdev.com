@@ -5,6 +5,7 @@ import Experience from "@/sections/Experience";
 import TechStack from "@/sections/TechStack";
 import Projects from "@/sections/Projects";
 import Achievements from "@/sections/Achievements";
+import Education from "@/sections/Education";
 import Contact from "@/sections/Contact";
 import Footer from "@/sections/Footer";
 
@@ -19,6 +20,7 @@ export default function Home() {
         <TechStack />
         <Projects />
         <Achievements />
+        <Education />
         <Contact />
       </main>
       <Footer />
