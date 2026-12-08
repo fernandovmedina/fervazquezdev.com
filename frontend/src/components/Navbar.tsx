@@ -28,10 +28,10 @@ export default function Navbar() {
           f-root<span className="text-violet-400">.</span>
         </a>
 
-        <ul className="hidden md:flex items-center gap-7">
+        <ul className="hidden lg:flex items-center gap-5 xl:gap-7">
           {navLinks.map((link) => (
             <li key={link.href}>
-              <a href={link.href} className="text-sm font-medium text-gray-400 hover:text-white transition-colors">
+              <a href={link.href} className="text-sm font-medium text-gray-400 hover:text-white transition-colors whitespace-nowrap">
                 {link.label}
               </a>
             </li>
@@ -40,13 +40,13 @@ export default function Navbar() {
 
         <a
           href="#contact"
-          className="hidden md:inline-flex items-center text-sm font-semibold text-white border border-white/15 rounded-full px-4 py-1.5 hover:border-violet-400 hover:text-violet-300 transition-colors"
+          className="hidden lg:inline-flex items-center whitespace-nowrap text-sm font-semibold text-white border border-white/15 rounded-full px-4 py-1.5 hover:border-violet-400 hover:text-violet-300 transition-colors"
         >
           Let&apos;s Talk
         </a>
 
         <button
-          className="md:hidden text-white p-2"
+          className="lg:hidden text-white p-2"
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
@@ -57,7 +57,7 @@ export default function Navbar() {
         </button>
       </nav>
 
-      <div className={cn("md:hidden bg-[#0f0f0f]/95 backdrop-blur-md border-b border-white/10", !open && "hidden")}>
+      <div className={cn("lg:hidden bg-[#0f0f0f]/95 backdrop-blur-md border-b border-white/10", !open && "hidden")}>
         <ul className="flex flex-col px-6 py-4 gap-4">
           {navLinks.map((link) => (
             <li key={link.href}>

@@ -2,7 +2,7 @@ import SectionHeading from "@/components/SectionHeading";
 
 const stats = [
   { value: "5+", label: "Years writing code" },
-  { value: "15+", label: "Products shipped" },
+  { value: "20+", label: "Production apps shipped" },
   { value: "200+", label: "Day-one users on my last launch" },
   { value: "3", label: "Clouds I deploy to — AWS, GCP, DO" },
 ];
@@ -32,8 +32,10 @@ export default function About() {
             and building a backend from zero.
           </p>
           <p>
-            Beyond client work, I run my own software studio — <span className="text-white font-semibold">OLMEWARE</span> —
-            building ERPs, traceability systems and management platforms for real companies in northern Mexico.
+            Beyond client work, I run my own software studio — <span className="text-white font-semibold">Neurovix</span> —
+            building ERPs, offline-first PWAs and AI automations for real companies in northern Mexico — while
+            building internal SEO tooling at <span className="text-white font-semibold">Justia</span> and finishing my
+            B.S. in Computer Systems Engineering at TecNM Saltillo.
           </p>
         </div>
 

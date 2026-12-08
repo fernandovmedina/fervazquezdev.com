@@ -12,7 +12,7 @@ export default function Footer() {
             f-root<span className="text-violet-400">.</span>
           </a>
           <p className="text-sm text-gray-500 mt-2">
-            © {year} {site.name}. Built with Next.js & Tailwind CSS.
+            © {year} {site.name}.
           </p>
         </div>
 

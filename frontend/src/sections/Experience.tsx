@@ -8,7 +8,7 @@ export default function Experience() {
       <SectionHeading
         eyebrow="Where I've Worked"
         title="Experience"
-        subtitle="From automating HR at a supermarket chain to running my own software studio."
+        subtitle="From automating HR at a supermarket chain to building internal tools at Justia and running my own software studio."
       />
 
       <div className="max-w-4xl mx-auto px-5 md:px-8">
@@ -33,7 +33,10 @@ export default function Experience() {
                   </span>
                 )}
               </div>
-              <p className="text-sm text-gray-400 font-medium mt-1">{job.role}</p>
+              <p className="text-sm text-gray-400 font-medium mt-1">
+                {job.role}
+                <span className="text-gray-600"> · {job.location}</span>
+              </p>
 
               <ul className="mt-4 space-y-2">
                 {job.bullets.map((bullet) => (

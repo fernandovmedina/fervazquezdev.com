@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#03161a"/>
+      <stop offset="1" stop-color="#0f0f0f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.75" cy="0.4" r="0.6">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <rect x="520" y="110" width="180" height="140" rx="22" fill="none" stroke="#22d3ee" stroke-opacity="0.9" stroke-width="6"/>
+  <circle cx="575" cy="170" r="14" fill="#22d3ee"/>
+  <circle cx="645" cy="170" r="14" fill="#22d3ee"/>
+  <path d="M575 210 H645" stroke="#22d3ee" stroke-width="6" stroke-linecap="round"/>
+  <path d="M610 110 V80" stroke="#22d3ee" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="610" cy="72" r="9" fill="#22d3ee"/>
+  <g font-family="ui-monospace, monospace" font-size="17" fill="#ffffff" fill-opacity="0.35">
+    <text x="500" y="300">$ git push</text>
+    <text x="500" y="325">→ agent: deploying…</text>
+  </g>
+</svg>
