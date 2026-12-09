@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import { navLinks } from "@/data/site";
 import { cn } from "@/lib/cn";
 
-export default function Navbar() {
+// `base` prefixes the in-page anchors, so pages other than home (e.g. the 404)
+// can link back to the home sections with base="/".
+export default function Navbar({ base = "" }: { base?: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -24,14 +26,14 @@ export default function Navbar() {
       )}
     >
       <nav className="max-w-7xl mx-auto flex items-center justify-between px-5 md:px-8 h-16">
-        <a href="#top" className="font-display font-bold text-xl text-white tracking-tight">
+        <a href={`${base}#top`} className="font-display font-bold text-xl text-white tracking-tight">
           f-root<span className="text-violet-400">.</span>
         </a>
 
         <ul className="hidden lg:flex items-center gap-5 xl:gap-7">
           {navLinks.map((link) => (
             <li key={link.href}>
-              <a href={link.href} className="text-sm font-medium text-gray-400 hover:text-white transition-colors whitespace-nowrap">
+              <a href={base + link.href} className="text-sm font-medium text-gray-400 hover:text-white transition-colors whitespace-nowrap">
                 {link.label}
               </a>
             </li>
@@ -39,7 +41,7 @@ export default function Navbar() {
         </ul>
 
         <a
-          href="#contact"
+          href={`${base}#contact`}
           className="hidden lg:inline-flex items-center whitespace-nowrap text-sm font-semibold text-white border border-white/15 rounded-full px-4 py-1.5 hover:border-violet-400 hover:text-violet-300 transition-colors"
         >
           Let&apos;s Talk
@@ -62,7 +64,7 @@ export default function Navbar() {
           {navLinks.map((link) => (
             <li key={link.href}>
               <a
-                href={link.href}
+                href={base + link.href}
                 onClick={() => setOpen(false)}
                 className="block text-base font-medium text-gray-300 hover:text-violet-300 transition-colors"
               >
