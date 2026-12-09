@@ -27,7 +27,7 @@ export const experience: Experience[] = [
   {
     company: "Roceel",
     role: "Full-Stack Developer",
-    period: "Jan 2026 — Present",
+    period: "Jan 2026 — Dec 2026",
     location: "Ramos Arizpe, Mexico",
     current: true,
     bullets: [
